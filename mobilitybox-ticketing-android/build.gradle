@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.github.themobilitybox'
-version = '7.4.0'
+version = '8.0.0'
 
 android {
     namespace 'com.vesputi.mobilitybox_ticketing_android'
@@ -19,8 +19,8 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
 
-        versionCode 18
-        versionName "7.4.0"
+        versionCode 19
+        versionName "8.0.0"
     }
 
     buildTypes {
