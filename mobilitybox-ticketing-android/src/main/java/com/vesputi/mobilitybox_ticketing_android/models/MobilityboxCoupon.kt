@@ -29,7 +29,8 @@ class MobilityboxCoupon(
     var tariff_settings_valid: Boolean?,
     var tariff_settings: JsonElement?,
     var earliest_activation_start_datetime: String?,
-    var latest_activation_start_datetime: String?
+    var latest_activation_start_datetime: String?,
+    var activatable_until: String?
 ): Parcelable {
 
     constructor(parcel: Parcel) : this(
@@ -45,9 +46,10 @@ class MobilityboxCoupon(
         parcel.readValue(Boolean::class.java.classLoader) as? Boolean,
         Gson().fromJson(parcel.readString(), JsonElement::class.java),
         parcel.readString(),
+        parcel.readString(),
         parcel.readString()
     ) {
-        if (this.createdAt?.time ?: -1L == -1L) {
+        if ((this.createdAt?.time ?: -1L) == -1L) {
             this.createdAt = null
         }
     }
@@ -81,6 +83,7 @@ class MobilityboxCoupon(
                     tariff_settings_valid = updatedCoupon.tariff_settings_valid
                     earliest_activation_start_datetime = updatedCoupon.earliest_activation_start_datetime
                     latest_activation_start_datetime = updatedCoupon.latest_activation_start_datetime
+                    activatable_until = updatedCoupon.activatable_until
 
                     completion()
                 }
@@ -232,6 +235,7 @@ class MobilityboxCoupon(
         parcel.writeString(tariffSettingsToString())
         parcel.writeString(earliest_activation_start_datetime)
         parcel.writeString(latest_activation_start_datetime)
+        parcel.writeString(activatable_until)
     }
 
     override fun describeContents(): Int {
