@@ -168,7 +168,7 @@ class MobilityboxCoupon(
 
             override fun onResponse(call: Call, response: Response) {
                 val body = response?.body?.string()
-                if (response.code != 201) {
+                if (response.code != 201 && response.code != 200) {
                     if (failure != null) {
                         if (response.code == 422 || response.code == 400) {
                             val gson = GsonBuilder().create()
