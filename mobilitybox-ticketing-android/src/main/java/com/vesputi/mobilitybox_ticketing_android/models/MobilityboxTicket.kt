@@ -80,6 +80,21 @@ class MobilityboxTicket(
         }
     }
 
+    fun getPassengerName(): (String?) {
+        val identificationMedium = this.ticket?.properties?.asJsonObject?.get("identification_medium")?.asJsonObject ?: null
+        val photoIdKeys = listOf("photo_id", "photo_id_lite", "photo_id_name_only")
+
+        val photoId = photoIdKeys.firstNotNullOfOrNull { key ->
+            identificationMedium?.get(key)?.asJsonObject
+        }
+
+        if (photoId != null) {
+            return "${photoId.asJsonObject.get("first_name").asString} ${photoId.asJsonObject.get("last_name").asString}"
+        } else {
+            return null
+        }
+    }
+
     fun validity(): (MobilityboxTicketValidity) {
         if (valid_from == null || valid_until == null) {
             return MobilityboxTicketValidity.EXPIRED
